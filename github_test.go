@@ -9,9 +9,16 @@ import (
 )
 
 func TestGitHubClient_IsImageAlreadyMirrored(t *testing.T) {
+	if testing.Short() {
+		t.Skip("requires GHCR package access")
+	}
 	godotenv.Load()
+	token := os.Getenv("GITHUB_TOKEN")
+	if token == "" {
+		t.Skip("GITHUB_TOKEN with package access is required")
+	}
 	cfg := GithubClientConfig{
-		Token:         os.Getenv("GITHUB_TOKEN"),
+		Token:         token,
 		Org:           "1mgr",
 		Timeout:       30 * time.Second,
 		CheckInterval: 1 * time.Second,

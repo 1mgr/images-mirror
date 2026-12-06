@@ -91,6 +91,9 @@ func Test_isValidImage(t *testing.T) {
 }
 
 func Test_imageExists(t *testing.T) {
+	if testing.Short() {
+		t.Skip("requires Docker Hub access")
+	}
 	type args struct {
 		image string
 	}

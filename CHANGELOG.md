@@ -1,3 +1,9 @@
+## v0.3.2 (2026-12-06)
+
+- Update Go, Chi, Alpine, GitHub Actions, and Skopeo.
+- Publish a smaller runtime image that runs as a non-root user.
+- Run Go checks before publishing the container.
+
 ## v0.3.1 (2025-01-04)
 
 ### Fix

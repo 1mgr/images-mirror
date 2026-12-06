@@ -1,22 +1,15 @@
-# Use an official Golang runtime as a parent image
-FROM golang:1.23-alpine
-
-# Set the working directory in the container
+FROM golang:1.27.4-alpine3.24 AS build
 WORKDIR /app
-
-COPY ./go.mod /app/go.mod
-COPY ./go.sum /app/go.sum
-# Fetch dependencies
+ENV GOTOOLCHAIN=local
+COPY go.mod go.sum ./
 RUN go mod download
+COPY *.go ./
+RUN CGO_ENABLED=0 go build -trimpath -o /out/images-mirror .
 
-# Copy the current directory contents into the container at /app
-COPY . /app
-
-# Build the Go app
-RUN go build -o main .
-
-# Make port 80 available to the world outside this container
+FROM alpine:3.24.4
+RUN apk add --no-cache ca-certificates
+WORKDIR /app
+COPY --from=build /out/images-mirror /usr/local/bin/images-mirror
+USER 65534:65534
 EXPOSE 8080
-
-# Run the executable
-CMD ["./main"]
+CMD ["/usr/local/bin/images-mirror"]
