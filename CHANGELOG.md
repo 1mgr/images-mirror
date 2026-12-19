@@ -1,3 +1,7 @@
+## v0.3.3 (2026-12-19)
+
+- Update the Go module and Docker build toolchain from Go 1.27.4 to 1.27.5.
+
 ## v0.3.2 (2026-12-06)
 
 - Update Go, Chi, Alpine, GitHub Actions, and Skopeo.
