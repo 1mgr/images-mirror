@@ -1,4 +1,4 @@
-FROM golang:1.27.4-alpine3.24 AS build
+FROM golang:1.27.5-alpine3.24 AS build
 WORKDIR /app
 ENV GOTOOLCHAIN=local
 COPY go.mod go.sum ./
